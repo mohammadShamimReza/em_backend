@@ -1,8 +1,17 @@
 import express, {
     type Express
 } from 'express';
-import env from '../config/env.ts';
+import env from './config/env';
+import { app } from './app';
 
-export const app: Express = express();
-console.log(`Server is running on port ${env.PORT}`);
-app.listen(env.PORT);
+const main = async () => {
+    try {
+        app.listen(env.PORT, () => {
+            console.log(`Server is running on port ${env.PORT}`);
+        });
+    } catch (error) {
+        console.error('Error starting the server:', error);
+    }
+}
+
+main();

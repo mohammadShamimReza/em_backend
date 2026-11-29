@@ -1,10 +1,11 @@
 import cors from 'cors';
-import { app } from './server.ts';
-
-import express, { Router, type Request, type Response } from 'express';
+import express, { Router, type Application, type Request, type Response } from 'express';
 import helmet from 'helmet';
+import cookieParser from 'cookie-parser';
+export const app: Application = express();
 
 app.use(express.json());
+app.use(cookieParser());
 app.use(express.urlencoded({ extended: true }));
 app.use(cors());
 app.use(Router({ caseSensitive: true, strict: true }));
