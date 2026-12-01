@@ -1,17 +1,19 @@
-import express, {
-    type Express
-} from 'express';
+import app from './app';
+import pool from './config/db';
 import env from './config/env';
-import { app } from './app';
+import { BookingSchema, EventSchema, UserSchema } from './config/schema';
 
 const main = async () => {
-    try {
-        app.listen(env.PORT, () => {
-            console.log(`Server is running on port ${env.PORT}`);
-        });
-    } catch (error) {
-        console.error('Error starting the server:', error);
-    }
-}
+  try {
+    app.listen(env.PORT, () => {
+      console.log(`Server is running on port ${env.PORT}`);
+    });
+    await pool.query(UserSchema);
+    await pool.query(EventSchema);
+    await pool.query(BookingSchema);
+  } catch (error) {
+    console.error('Error starting the server:', error);
+  }
+};
 
 main();

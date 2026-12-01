@@ -1,23 +1,36 @@
-import cors from 'cors';
-import express, { Router, type Application, type Request, type Response } from 'express';
-import helmet from 'helmet';
 import cookieParser from 'cookie-parser';
-export const app: Application = express();
+import cors from 'cors';
+import express, {
+  Router,
+  type Application,
+  type Request,
+  type Response,
+} from 'express';
+import helmet from 'helmet';
+import authRouter from './modules/auth/auth.route';
+const app: Application = express();
 
 app.use(express.json());
+app.use(express.text());
 app.use(cookieParser());
 app.use(express.urlencoded({ extended: true }));
 app.use(cors());
 app.use(Router({ caseSensitive: true, strict: true }));
 app.use(helmet());
 
- app.get('/routes', (req: Request, res: Response) => {
-  res.status(200).json({
-    routes: ['/user'],
-  });
-});
+const corsOptions = {
+  origin: 'http://localhost:5001',
+  optionsSuccessStatus: 200,
+};
+
+app.use(cors(corsOptions));
+
+app.use('/api/v1/auth', authRouter);
+// app.use('/api/v1/events');
+// app.use('/api/v1/bookings');
 
 app.get('/', (req: Request, res: Response) => {
-  res.send('Hello shamim!!');
+  res.send('Server is running!');
 });
 
+export default app;
