@@ -10,11 +10,12 @@ type TUserData = {
   name: string;
   email: string;
   password: string;
-  Role?: 'attendee' | 'organizer';
+  role?: 'attendee' | 'organizer';
 };
 
 const sing_up = async (user_data: TUserData, res: Response) => {
   console.log('User data received for sign up:', user_data);
+  const { name, email, role } = user_data;
   const existUser = await pool.query(`SELECT * FROM USERS WHERE email = $1`, [user_data.email]);
   if (existUser.rows.length > 0) {
     send_response(res, {
@@ -26,7 +27,7 @@ const sing_up = async (user_data: TUserData, res: Response) => {
   const passHash = await bcrypt.hash(user_data.password, 8);
   const result = await pool.query(
     `INSERT INTO users (name, email, password, role) VALUES ($1, $2, $3, COALESCE($4, 'attendee')) RETURNING *`,
-    [user_data.name, user_data.email, passHash, user_data.Role]
+    [name, email, passHash, role],
   );
   return {
     id: result.rows[0].id,

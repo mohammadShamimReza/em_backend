@@ -6,7 +6,7 @@ router.post('/signup', auth_controller.sign_up);
 
 router.post('/login', auth_controller.log_in);
 
-router.get('/generateToken', auth_controller.generate_token);
+// router.get('/generateToken', auth_controller.generate_token);
 
 const authRouter = router
 export default authRouter;

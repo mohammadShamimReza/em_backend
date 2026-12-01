@@ -10,6 +10,7 @@ import helmet from 'helmet';
 import logger from './middleware/logger.middleware';
 import authRouter from './modules/auth/auth.route';
 import golbal_error_handler from './middleware/error.middleware';
+import eventRouter from './modules/event/event.route';
 const app: Application = express();
 
 app.use(express.json());
@@ -31,9 +32,7 @@ app.get('/', (req: Request, res: Response) => {
   res.send('Server is running!');
 });
 app.use('/api/v1/auth', authRouter);
-
-
-// app.use('/api/v1/events');
+app.use('/api/v1/events', eventRouter);
 // app.use('/api/v1/bookings');
 
 app.use(golbal_error_handler);
