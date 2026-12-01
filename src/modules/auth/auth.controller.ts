@@ -27,12 +27,22 @@ const log_in = async (req: Request, res: Response) => {
   try {
 
 
-  const result = await auth_service.log_in();
+    const result = await auth_service.log_in(req.body, res);
+    const { refreshToken, ...userWithoutRefreshToken } = result;
+
+    res.cookie('refreshToken', refreshToken, {
+      secure: false, // http -> false , https -> true / In Production -> true
+      httpOnly: true, // Prevent XSS attack
+      sameSite: 'lax', // "none" , "strict", "lax" -> CSRF
+      // maxAge
+      path: '/',
+      domain: 'localhost', // .example.com
+    });
   send_response(res, {
     statusCode: 200,
     success: true,
-    message: "User logged in successfully",
-    data: result,
+    message: 'Login successful',
+    data: userWithoutRefreshToken,
   });
   } catch (error) {
     send_response(res, {
@@ -46,12 +56,12 @@ const log_in = async (req: Request, res: Response) => {
 
 const generate_token = async (req: Request, res: Response) => {
   try {
-    const result = await auth_service.generate_token();
+    // const result = await auth_service.generate_token();
     send_response(res, {
       statusCode: 200,
       success: true,
       message: "Token generated successfully",
-      data: result,
+      // data: result,
     });
   } catch (error) {
     send_response(res, {

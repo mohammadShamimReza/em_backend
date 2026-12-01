@@ -4,7 +4,7 @@ const router = express.Router();
 
 router.post('/signup', auth_controller.sign_up);
 
-router.get('/login', auth_controller.log_in);
+router.post('/login', auth_controller.log_in);
 
 router.get('/generateToken', auth_controller.generate_token);
 
