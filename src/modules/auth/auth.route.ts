@@ -1,9 +1,12 @@
 import express, { type Request, type Response } from 'express';
+import { auth_controller } from './auth.controller';
 const router = express.Router();
 
-router.get('/signup', (req: Request, res: Response) => {
-  res.send('Signup route');
-});
+router.post('/signup', auth_controller.sign_up);
+
+router.get('/login', auth_controller.log_in);
+
+router.get('/generateToken', auth_controller.generate_token);
 
 const authRouter = router
 export default authRouter;
