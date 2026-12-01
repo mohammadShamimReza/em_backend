@@ -7,6 +7,7 @@ import express, {
   type Response,
 } from 'express';
 import helmet from 'helmet';
+import logger from './middleware/logger.middleware';
 import authRouter from './modules/auth/auth.route';
 const app: Application = express();
 
@@ -17,6 +18,7 @@ app.use(express.urlencoded({ extended: true }));
 app.use(cors());
 app.use(Router({ caseSensitive: true, strict: true }));
 app.use(helmet());
+app.use(logger);
 
 const corsOptions = {
   origin: 'http://localhost:5001',
@@ -24,13 +26,13 @@ const corsOptions = {
 };
 
 app.use(cors(corsOptions));
-
+app.get('/', (req: Request, res: Response) => {
+  res.send('Server is running!');
+});
 app.use('/api/v1/auth', authRouter);
 // app.use('/api/v1/events');
 // app.use('/api/v1/bookings');
 
-app.get('/', (req: Request, res: Response) => {
-  res.send('Server is running!');
-});
+
 
 export default app;

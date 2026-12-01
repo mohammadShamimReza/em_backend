@@ -1,6 +1,9 @@
 import dotenv from 'dotenv';
-dotenv.config();
+import path from 'path';
 
+dotenv.config({
+  path: path.join(process.cwd(), '.env'),
+});
 
  const env = {
    PORT: process.env.PORT || 5001,
