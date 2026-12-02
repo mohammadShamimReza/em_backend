@@ -31,12 +31,11 @@ const log_in = async (req: Request, res: Response) => {
     const { refreshToken, ...userWithoutRefreshToken } = result;
 
     res.cookie('refreshToken', refreshToken, {
-      secure: false, // http -> false , https -> true / In Production -> true
-      httpOnly: true, // Prevent XSS attack
-      sameSite: 'lax', // "none" , "strict", "lax" -> CSRF
-      // maxAge
+      secure: false,
+      httpOnly: true,
+      sameSite: 'lax',
       path: '/',
-      domain: 'localhost', // .example.com
+      domain: 'localhost',
     });
   send_response(res, {
     statusCode: 200,
