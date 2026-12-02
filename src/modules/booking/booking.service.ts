@@ -7,6 +7,14 @@ const create_bookings = async (user_id: string, event_id: number, tickets_booked
   const eventData= await pool.query(`SELECT * FROM EVENTS WHERE id = $1`, [
     event_id,
   ]);
+  if (!eventData.rows[0]) {
+    send_response(res, {
+      statusCode: 404,
+      success: false,
+      message: 'Event not found',
+    });
+    return;
+  }
   if(user_id === eventData.rows[0].organizer_id){
     send_response(res, {
       statusCode: 403,

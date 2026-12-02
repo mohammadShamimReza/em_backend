@@ -81,9 +81,42 @@ const get_event_by_id = async (req: Request, res: Response) => {
   }
 };
 
+const delete_event_by_id = async (req: Request, res: Response) => {
+  try {
+    const user_id = req?.user?.id;
+
+    const id = req.params.id as string;
+    if (!id) {
+      send_response(res, {
+        statusCode: 400,
+        success: false,
+        message: 'invalid id',
+      });
+      return;
+    }
+    const result = await event_service.delete_event_by_id(id, user_id, res);
+    if (result === true) {
+      send_response(res, {
+        statusCode: 200,
+        success: true,
+        message: 'Event deleted successfully',
+        data: null,
+      });
+    }
+  } catch (error) {
+    send_response(res, {
+      statusCode: 500,
+      success: false,
+      message: 'Error deleting event',
+      error,
+    });
+  }
+};
+
 
 export const event_controller = {
   create_events,
   get_all_events,
   get_event_by_id,
+  delete_event_by_id,
 };

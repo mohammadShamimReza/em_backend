@@ -8,6 +8,12 @@ router.post('/', auth_middleware(user_roles.organizer), event_controller.create_
 
 router.get('/', event_controller.get_all_events);
 router.get('/:id', event_controller.get_event_by_id);
+router.delete(
+  '/:id',
+  auth_middleware(user_roles.organizer),
+  event_controller.delete_event_by_id,
+);
+
 
 
 // router.get('/generateToken', event_controller.generate_token);
