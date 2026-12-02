@@ -10,10 +10,12 @@ router.post(
   booking_controller.create_bookings,
 );
 
-router.get('/', booking_controller.get_all_bookings);
-router.get('/:id', booking_controller.get_booking_by_id);
+router.get(
+  '/',
+  auth_middleware(user_roles.organizer, user_roles.attendee),
+  booking_controller.get_all_bookings_by_user_id,
+);
 
-// router.get('/generateToken', booking_controller.generate_token);
 
 const bookingRouter = router;
 export default bookingRouter;

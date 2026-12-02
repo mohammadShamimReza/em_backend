@@ -212,3 +212,21 @@
  2026-12-02T05:28:47.210Z POST /api/v1/bookings
 
  2026-12-02T05:29:10.225Z POST /api/v1/bookings
+
+ 2026-12-02T05:34:57.504Z GET /api/v1/bookings
+
+ 2026-12-02T05:35:37.597Z POST /api/v1/auth/login
+
+ 2026-12-02T05:35:47.057Z GET /api/v1/bookings
+
+ 2026-12-02T05:47:44.477Z GET /api/v1/bookings
+
+ 2026-12-02T05:52:37.053Z GET /api/v1/bookings
+
+ 2026-12-02T05:52:53.913Z GET /api/v1/bookings
+
+ 2026-12-02T05:53:44.604Z GET /api/v1/bookings
+
+ 2026-12-02T05:54:50.833Z GET /api/v1/bookings
+
+ 2026-12-02T05:56:58.453Z GET /api/v1/bookings

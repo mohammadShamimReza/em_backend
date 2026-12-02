@@ -30,66 +30,32 @@ const create_bookings = async (req: Request, res: Response) => {
   }
 };
 
-const get_all_bookings = async (req: Request, res: Response) => {
+const get_all_bookings_by_user_id = async (req: Request, res: Response) => {
   try {
-    console.log('Request received to get all bookings'); // Log when the request is received
-    const result = await booking_service.get_all_bookings();
+    const user_id = req?.user?.id as string;
+    const result = await booking_service.get_all_bookings_by_user_id(
+      user_id,
+      res,
+    );
 
     send_response(res, {
       statusCode: 200,
       success: true,
-      message: 'Events retrieved successfully',
+      message: 'Bookings retrieved successfully',
       data: result,
     });
   } catch (error) {
     send_response(res, {
       statusCode: 500,
       success: false,
-      message: 'Error logging in user',
+      message: 'Error retrieving bookings',
       error,
     });
   }
 };
 
-const get_booking_by_id = async (req: Request, res: Response) => {
-  try {
-    const id = req.params.id as string;
-    if (!id) {
-      send_response(res, {
-        statusCode: 400,
-        success: false,
-        message: 'invalid id',
-      });
-      return;
-    }
-    const result = await booking_service.get_booking_by_id(id);
-    if (!result) {
-      send_response(res, {
-        statusCode: 404,
-        success: false,
-        message: 'Booking not found',
-      });
-      return;
-    }
-
-    send_response(res, {
-      statusCode: 200,
-      success: true,
-      message: 'Events retrieved successfully',
-      data: result,
-    });
-  } catch (error) {
-    send_response(res, {
-      statusCode: 500,
-      success: false,
-      message: 'Error logging in user',
-      error,
-    });
-  }
-};
 
 export const booking_controller = {
   create_bookings,
-  get_all_bookings,
-  get_booking_by_id,
+  get_all_bookings_by_user_id,
 };
