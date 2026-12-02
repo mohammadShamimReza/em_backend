@@ -16,6 +16,11 @@ router.get(
   booking_controller.get_all_bookings_by_user_id,
 );
 
+router.patch(
+  '/:id/cancel',
+  auth_middleware(user_roles.organizer, user_roles.attendee),
+  booking_controller.delete_booking_by_id,
+);
 
 const bookingRouter = router;
 export default bookingRouter;

@@ -382,3 +382,21 @@
  2026-12-02T09:11:06.783Z PATCH /api/v1/events/20
 
  2026-12-02T09:11:18.327Z PATCH /api/v1/events/20
+
+ 2026-12-02T09:12:25.076Z PATCH /api/v1/events/20
+
+ 2026-12-02T09:35:58.436Z PATCH /api/v1/bookings/20/cancel
+
+ 2026-12-02T09:36:27.139Z PATCH /api/v1/bookings/20/cancel
+
+ 2026-12-02T09:37:02.429Z PATCH /api/v1/bookings/13/cancel
+
+ 2026-12-02T09:38:04.415Z POST /api/v1/bookings
+
+ 2026-12-02T09:39:55.309Z POST /api/v1/bookings
+
+ 2026-12-02T09:40:02.682Z PATCH /api/v1/bookings/13/cancel
+
+ 2026-12-02T09:40:05.398Z PATCH /api/v1/bookings/13/cancel
+
+ 2026-12-02T10:35:55.994Z PATCH /api/v1/bookings/13/cancel Error: Cannot set headers after they are sent to the client

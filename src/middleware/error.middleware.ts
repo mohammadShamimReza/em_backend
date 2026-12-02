@@ -1,6 +1,7 @@
 import { type NextFunction, type Request, type Response } from 'express';
 import jwt from 'jsonwebtoken';
 import send_response from '../utils/resType';
+import logger from './logger.middleware';
 
 const golbal_error_handler = (
   err: Error,
@@ -8,7 +9,9 @@ const golbal_error_handler = (
   res: Response,
   next: NextFunction,
 ) => {
+  console.error('Error occurred:', err);
   const message = err.message || 'Somethig went wrong! Please try again later.';
+  logger(req, res, next, `Error: ${message}`);
   if (err instanceof jwt.TokenExpiredError) {
     const e = new Error('token expired');
     console.log(e, 'this is error');
@@ -21,7 +24,7 @@ const golbal_error_handler = (
   } else {
     res.status(500).json({
       status: 'error',
-      message,
+      message: 'Somethig went wrong',
     });
   }
   next();

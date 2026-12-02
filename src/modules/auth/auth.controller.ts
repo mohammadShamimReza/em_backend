@@ -54,28 +54,8 @@ const log_in = async (req: Request, res: Response) => {
   }
 };
 
-const generate_token = async (req: Request, res: Response) => {
-  try {
-    // const result = await auth_service.generate_token();
-    send_response(res, {
-      statusCode: 200,
-      success: true,
-      message: "Token generated successfully",
-      // data: result,
-    });
-  } catch (error) {
-    send_response(res, {
-      statusCode: 500,
-      success: false,
-      message: "Error generating token",
-      error,
-    });
-  }
-
-};
 
 export const auth_controller = {
   sign_up,
   log_in,
-  generate_token,
-}
+};

@@ -55,7 +55,34 @@ const get_all_bookings_by_user_id = async (req: Request, res: Response) => {
 };
 
 
+const delete_booking_by_id = async (req: Request, res: Response) => {
+  try {
+    const booking_id = req.params.id as string;
+    const user_id = req?.user?.id as string;
+    const result = await booking_service.delete_booking_by_id(
+      booking_id,
+      user_id,
+      res,
+    );
+
+    send_response(res, {
+      statusCode: 200,
+      success: true,
+      message: 'Booking cancelled successfully',
+      data: result,
+    });
+  } catch (error) {
+    send_response(res, {
+      statusCode: 500,
+      success: false,
+      message: 'Error canceling booking',
+      error,
+    });
+  }
+};
+
 export const booking_controller = {
   create_bookings,
   get_all_bookings_by_user_id,
+  delete_booking_by_id,
 };

@@ -118,7 +118,69 @@ const get_all_bookings_by_user_id = async (user_id: string, res: Response) => {
 };
 
 
+const delete_booking_by_id = async (
+  booking_id: string,
+  user_id: string,
+  res: Response,
+) => {
+  console.log('Deleting booking with ID:', booking_id, 'for user ID:', user_id);
+  const bookingData = await pool.query(`SELECT * FROM BOOKINGS WHERE id = $1`, [
+    booking_id,
+  ]);
+
+  if (!bookingData.rows[0]) {
+    send_response(res, {
+      statusCode: 404,
+      success: false,
+      message: 'Booking not found',
+    });
+    return;
+  }
+
+  if (user_id !== bookingData.rows[0].attendee_id) {
+    send_response(res, {
+      statusCode: 403,
+      success: false,
+      message: 'booking belongs to another user',
+    });
+    return;
+  }
+
+  if (bookingData.rows[0].status === 'cancelled') {
+    send_response(res, {
+      statusCode: 409,
+      success: false,
+      message: 'Booking is already cancelled',
+    });
+    return;
+  }
+
+  if (bookingData.rows[0].date < new Date()) {
+    send_response(res, {
+      statusCode: 400,
+      success: false,
+      message: 'A booking cannot be cancelled after the event has started',
+    });
+    return;
+  }
+
+  const event_id = bookingData.rows[0].event_id;
+  const tickets_booked = bookingData.rows[0].tickets_booked;
+
+  const event_update = await pool.query(
+    `UPDATE EVENTS SET available_seats = available_seats + $1 WHERE id = $2 RETURNING *`,
+    [tickets_booked, event_id],
+  );
+
+  const result = await pool.query(
+    `UPDATE BOOKINGS SET status = 'cancelled' WHERE id = $1 RETURNING *`,
+    [booking_id],
+  );
+  return { result: result.rows[0] };
+};
+
 export const booking_service = {
   create_bookings,
   get_all_bookings_by_user_id,
+  delete_booking_by_id,
 };
