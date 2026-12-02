@@ -196,3 +196,19 @@
  2026-12-02T04:30:21.501Z GET /api/v1/events/154
 
  2026-12-02T04:31:01.761Z GET /api/v1/events/15
+
+ 2026-12-02T05:09:41.770Z GET /api/v1/events/15
+
+ 2026-12-02T05:26:38.144Z GET /api/v1/bookings
+
+ 2026-12-02T05:26:57.216Z POST /api/v1/bookings
+
+ 2026-12-02T05:27:24.507Z POST /api/v1/auth/signup
+
+ 2026-12-02T05:27:37.642Z POST /api/v1/auth/login
+
+ 2026-12-02T05:28:04.628Z POST /api/v1/bookings
+
+ 2026-12-02T05:28:47.210Z POST /api/v1/bookings
+
+ 2026-12-02T05:29:10.225Z POST /api/v1/bookings

@@ -1,4 +1,4 @@
-interface IBooking {
+export interface IBooking {
   id: string;
   event_id: string;
   attendee_id: string;
