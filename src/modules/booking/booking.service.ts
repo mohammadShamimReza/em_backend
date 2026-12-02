@@ -12,6 +12,10 @@ const create_bookings = async (user_id: string, event_id: number, tickets_booked
       statusCode: 404,
       success: false,
       message: 'Event not found',
+      data: null,
+      error: {
+        message: 'Event not found',
+      },
     });
     return;
   }
@@ -20,6 +24,10 @@ const create_bookings = async (user_id: string, event_id: number, tickets_booked
       statusCode: 403,
       success: false,
       message: 'organizers cannot book their own events',
+      data: null,
+      error: {
+        message: 'organizers cannot book their own events',
+      },
     });
     return;
   }
@@ -28,6 +36,10 @@ const create_bookings = async (user_id: string, event_id: number, tickets_booked
       statusCode: 400,
       success: false,
       message: 'Event has already occurred',
+      data: null,
+      error: {
+        message: 'Event has already been started',
+      },
     });
     return;
   }
@@ -36,6 +48,10 @@ const create_bookings = async (user_id: string, event_id: number, tickets_booked
       statusCode: 400,
       success: false,
       message: 'Sold Out / Insufficient seats',
+      data: null,
+      error: {
+        message: 'Event tickets are already filledup! you are late bro',
+      },
     });
     return;
   }
@@ -72,6 +88,10 @@ const get_all_bookings_by_user_id = async (user_id: string, res: Response) => {
       statusCode: 404,
       success: false,
       message: 'No bookings found for this user',
+      data: null,
+      error: {
+        message: 'You donot make you booking yet',
+      },
     });
     return [];
   }
@@ -97,7 +117,6 @@ const get_all_bookings_by_user_id = async (user_id: string, res: Response) => {
       organizer_id,
     } = booking;
 
-    console.log('Booking:', booking); // Log the booking object to see its structure
 
     return {
       id,
@@ -118,21 +137,24 @@ const get_all_bookings_by_user_id = async (user_id: string, res: Response) => {
 };
 
 
-const delete_booking_by_id = async (
+const cancel_booking_by_id = async (
   booking_id: string,
   user_id: string,
   res: Response,
 ) => {
-  console.log('Deleting booking with ID:', booking_id, 'for user ID:', user_id);
   const bookingData = await pool.query(`SELECT * FROM BOOKINGS WHERE id = $1`, [
     booking_id,
   ]);
-
+  console.log(bookingData, 'tis is booking data');
   if (!bookingData.rows[0]) {
     send_response(res, {
       statusCode: 404,
       success: false,
       message: 'Booking not found',
+      data: null,
+      error: {
+        message: 'Booking not found',
+      },
     });
     return;
   }
@@ -142,6 +164,10 @@ const delete_booking_by_id = async (
       statusCode: 403,
       success: false,
       message: 'booking belongs to another user',
+      data: null,
+      error: {
+        message: 'booking belongs to another user',
+      },
     });
     return;
   }
@@ -151,6 +177,10 @@ const delete_booking_by_id = async (
       statusCode: 409,
       success: false,
       message: 'Booking is already cancelled',
+      data: null,
+      error: {
+        message: 'Booking is already cancelled',
+      },
     });
     return;
   }
@@ -160,6 +190,10 @@ const delete_booking_by_id = async (
       statusCode: 400,
       success: false,
       message: 'A booking cannot be cancelled after the event has started',
+      data: null,
+      error: {
+        message: 'A booking cannot be cancelled after the event has started',
+      },
     });
     return;
   }
@@ -182,5 +216,5 @@ const delete_booking_by_id = async (
 export const booking_service = {
   create_bookings,
   get_all_bookings_by_user_id,
-  delete_booking_by_id,
+  cancel_booking_by_id,
 };

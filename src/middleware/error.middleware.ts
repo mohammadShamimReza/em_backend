@@ -20,7 +20,6 @@ const golbal_error_handler = (
       success: false,
       message: 'expired or invalid token',
     });
-    throw e;
   } else {
     res.status(500).json({
       status: 'error',

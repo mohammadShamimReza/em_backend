@@ -5,7 +5,10 @@ import { event_service } from './event.service';
 const create_events = async (req: Request, res: Response) => {
   try {
     const organizer_id = req?.user?.id;
-    const result = await event_service.create_events({ ...req.body, organizer_id }, res);
+    const result = await event_service.create_events(
+      { ...req.body, organizer_id },
+      res,
+    );
     send_response(res, {
       statusCode: 201,
       success: true,
@@ -13,12 +16,14 @@ const create_events = async (req: Request, res: Response) => {
       data: result,
     });
   } catch (error) {
-    console.log('Error occurred during sign up:', error);
     send_response(res, {
       statusCode: 500,
       success: false,
-      message: 'Error signing up user',
-      error,
+      message: 'Event not created',
+      data: null,
+      error: {
+        message: 'Error occur during event create',
+      },
     });
   }
 };
@@ -38,8 +43,11 @@ const get_all_events = async (req: Request, res: Response) => {
     send_response(res, {
       statusCode: 500,
       success: false,
-      message: 'Error logging in user',
-      error,
+      message: 'Error getting all event',
+      data: null,
+      error: {
+        message: 'Something went wrong during getting all event',
+      },
     });
   }
 };
@@ -52,6 +60,10 @@ const get_event_by_id = async (req: Request, res: Response) => {
         statusCode: 400,
         success: false,
         message: 'invalid id',
+        data: null,
+        error: {
+          message: 'Event id is invalid',
+        },
       });
       return;
     }
@@ -61,6 +73,10 @@ const get_event_by_id = async (req: Request, res: Response) => {
         statusCode: 404,
         success: false,
         message: 'Event not found',
+        data: null,
+        error: {
+          message: 'Event not found',
+        },
       });
       return;
     }
@@ -75,8 +91,11 @@ const get_event_by_id = async (req: Request, res: Response) => {
     send_response(res, {
       statusCode: 500,
       success: false,
-      message: 'Error logging in user',
-      error,
+      message: 'Error in event retrive',
+      data: null,
+      error: {
+        message: 'Something went wrong during getting event',
+      },
     });
   }
 };
@@ -91,6 +110,10 @@ const delete_event_by_id = async (req: Request, res: Response) => {
         statusCode: 400,
         success: false,
         message: 'invalid id',
+        data: null,
+        error: {
+          message: 'Id not found',
+        },
       });
       return;
     }
@@ -108,7 +131,10 @@ const delete_event_by_id = async (req: Request, res: Response) => {
       statusCode: 500,
       success: false,
       message: 'Error deleting event',
-      error,
+      data: null,
+      error: {
+        message: 'Error deleting event',
+      },
     });
   }
 };
@@ -122,6 +148,10 @@ const update_event = async (req: Request, res: Response) => {
         statusCode: 400,
         success: false,
         message: 'invalid id',
+        data: null,
+        error: {
+          message: 'Id is invalid',
+        },
       });
       return;
     }
@@ -144,7 +174,10 @@ const update_event = async (req: Request, res: Response) => {
       statusCode: 500,
       success: false,
       message: 'Error updating event',
-      error,
+      data: null,
+      error: {
+        message: 'Something went wrong during updating event',
+      },
     });
   }
 };

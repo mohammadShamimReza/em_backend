@@ -12,12 +12,21 @@ const send_response = <T>(
   res: Response,
   { statusCode, success, message, data, error }: Tres<T>,
 ) => {
-  res.status(statusCode).json({
-    success,
-    message,
-    data,
-    error,
-  });
+
+  if (!error) {
+    res.status(statusCode).json({
+      success,
+      message,
+      data,
+      error,
+    });
+  } else {
+    res.status(statusCode).json({
+      success,
+      message,
+      data: { error },
+    });
+  }
 };
 
 export default send_response;

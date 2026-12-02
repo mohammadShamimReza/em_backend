@@ -24,8 +24,11 @@ const create_bookings = async (req: Request, res: Response) => {
     send_response(res, {
       statusCode: 500,
       success: false,
-      message: 'Error signing up user',
-      error,
+      message: 'Error to booking event',
+      data: null,
+      error: {
+        message: 'Error to booking event',
+      },
     });
   }
 };
@@ -49,17 +52,20 @@ const get_all_bookings_by_user_id = async (req: Request, res: Response) => {
       statusCode: 500,
       success: false,
       message: 'Error retrieving bookings',
-      error,
+      data: null,
+      error: {
+        message: 'Error retrieving bookings',
+      },
     });
   }
 };
 
 
-const delete_booking_by_id = async (req: Request, res: Response) => {
+const cancel_booking_by_id = async (req: Request, res: Response) => {
   try {
     const booking_id = req.params.id as string;
     const user_id = req?.user?.id as string;
-    const result = await booking_service.delete_booking_by_id(
+    const result = await booking_service.cancel_booking_by_id(
       booking_id,
       user_id,
       res,
@@ -76,7 +82,10 @@ const delete_booking_by_id = async (req: Request, res: Response) => {
       statusCode: 500,
       success: false,
       message: 'Error canceling booking',
-      error,
+      data: null,
+      error: {
+        message: 'Error canceling booking',
+      },
     });
   }
 };
@@ -84,5 +93,5 @@ const delete_booking_by_id = async (req: Request, res: Response) => {
 export const booking_controller = {
   create_bookings,
   get_all_bookings_by_user_id,
-  delete_booking_by_id,
+  cancel_booking_by_id,
 };

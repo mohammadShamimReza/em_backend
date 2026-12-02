@@ -22,6 +22,8 @@ const sing_up = async (user_data: TUserData, res: Response) => {
       statusCode: 409,
       success: false,
       message: 'email already registered',
+      data: null,
+      error: { email: user_data.email, message: 'email already registered' },
     });
   }
   const passHash = await bcrypt.hash(user_data.password, 8);
@@ -29,6 +31,7 @@ const sing_up = async (user_data: TUserData, res: Response) => {
     `INSERT INTO users (name, email, password, role) VALUES ($1, $2, $3, COALESCE($4, 'attendee')) RETURNING *`,
     [name, email, passHash, role],
   );
+  delete result.rows[0].passowrd;
   return {
     id: result.rows[0].id,
     name: result.rows[0].name,
@@ -52,6 +55,10 @@ const log_in = async (
       statusCode: 401,
       success: false,
       message: 'invalid email or password',
+      data: null,
+      error: {
+        message: 'Invalid email or passord',
+      },
     });
   }
   const isPasswordValid = await bcrypt.compare(
@@ -63,6 +70,10 @@ const log_in = async (
       statusCode: 401,
       success: false,
       message: 'invalid email or password',
+      data: null,
+      error: {
+        message: 'Invalid email or passord',
+      },
     });
   }
   const jwtPayload = {

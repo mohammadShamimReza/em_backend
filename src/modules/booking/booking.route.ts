@@ -19,7 +19,7 @@ router.get(
 router.patch(
   '/:id/cancel',
   auth_middleware(user_roles.organizer, user_roles.attendee),
-  booking_controller.delete_booking_by_id,
+  booking_controller.cancel_booking_by_id,
 );
 
 const bookingRouter = router;

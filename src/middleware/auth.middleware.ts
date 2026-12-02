@@ -12,12 +12,13 @@ export const auth_middleware = (...roles: IRole[]) => {
       const token = authHeader?.startsWith('Bearer ')
         ? authHeader.split(' ')[1]
         : authHeader;
-      console.log(token, 'this is tiken');
       if (!token) {
         send_response(res, {
           statusCode: 401,
           success: false,
           message: 'expired or invalid token',
+          data: null,
+          error: 'Unauthorized',
         });
         return;
       }
@@ -26,15 +27,17 @@ export const auth_middleware = (...roles: IRole[]) => {
         token,
         env.JWT_ACCESS_TOKEN_SECRET as string,
       ) as { id: string; role: IRole };
-      console.log('Decoded token:', decode_token);
       if (!decode_token) {
         send_response(res, {
           statusCode: 401,
           success: false,
           message: 'Unauthorized',
+          data: null,
+          error: 'Unauthorized',
         });
         return;
       }
+
       const getUser = await pool.query(`SELECT * FROM USERS WHERE id = $1`, [
         decode_token.id,
       ]);
@@ -43,6 +46,8 @@ export const auth_middleware = (...roles: IRole[]) => {
           statusCode: 400,
           success: false,
           message: 'User not found',
+          data: null,
+          error: 'User not found',
         });
         return;
       }
@@ -52,6 +57,8 @@ export const auth_middleware = (...roles: IRole[]) => {
           statusCode: 403,
           success: false,
           message: 'Forbidden',
+          data: null,
+          error: 'Forbidden',
         });
         return;
       }

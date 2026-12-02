@@ -14,6 +14,27 @@ const create_events = async (event_data: IEvent, res: Response) => {
     price,
     organizer_id,
   } = event_data;
+  console.log(event_data);
+  if (
+    !title ||
+    !description ||
+    !category ||
+    !date ||
+    !location ||
+    !total_seats ||
+    !price
+  ) {
+    send_response(res, {
+      statusCode: 400,
+      success: false,
+      message: 'validation failure',
+      data: null,
+      error: {
+        message: 'Something is missing in your request',
+      },
+    });
+    return;
+  }
   const available_seats = total_seats;
   const result = await pool.query(
     `INSERT INTO EVENTS (title, description, category, date, location, total_seats, available_seats, price, organizer_id) VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9) RETURNING *`,
@@ -43,7 +64,6 @@ const get_event_by_id = async (id: string): Promise<IEvent | null> => {
     `SELECT * FROM EVENTS  INNER JOIN USERS ON EVENTS.organizer_id = users.id WHERE EVENTS.id = $1`,
     [id],
   );
-  console.log('Event retrieved from database:', event.rows[0]); // Log the retrieved event
   if (!event.rows[0]) {
     return null;
   }
@@ -74,6 +94,7 @@ const update_event = async (
   event_data: Partial<IEvent>,
   res: Response,
 ) => {
+
   const event = await pool.query(`SELECT * FROM EVENTS WHERE id = $1`, [
     event_id,
   ]);
@@ -83,6 +104,10 @@ const update_event = async (
       statusCode: 404,
       success: false,
       message: 'Event not found',
+      data: null,
+      error: {
+        message: 'Event not found',
+      },
     });
     return;
   }
@@ -91,6 +116,10 @@ const update_event = async (
       statusCode: 403,
       success: false,
       message: 'You are not the owner to update this event',
+      data: null,
+      error: {
+        message: 'You are not the owner to update this event',
+      },
     });
     return;
   }
@@ -117,15 +146,16 @@ const update_event = async (
       statusCode: 400,
       success: false,
       message: 'No fields to update',
+      data: null,
+      error: {
+        message: 'You send nothing to update',
+      },
     });
     return;
   }
   let available_seats;
   if (total_seats) {
-    // const conferm_event = await pool.query(
-    //   `SELECT * FROM EVENTS INNER JOIN BOOKINGS ON EVENTS.id = BOOKINGS.event_id WHERE EVENTS.id = $1 AND BOOKINGS.status = 'confirmed'`,
-    //   [event_id],
-    // );
+
     const sold = event.rows[0].total_seats - event.rows[0].available_seats;
     console.log(sold, 'this is the sold tickets');
     if (sold > total_seats) {
@@ -134,6 +164,11 @@ const update_event = async (
         success: false,
         message:
           'Cannot reduce total seats lower then the number of sold tickets',
+        data: null,
+        error: {
+          message:
+            'Cannot reduce total seats lower then the number of sold tickets',
+        },
       });
       return;
     }
@@ -169,6 +204,10 @@ const delete_event_by_id = async (
       statusCode: 404,
       success: false,
       message: 'Event not found',
+      data: null,
+      error: {
+        message: 'Event not found',
+      },
     });
     return;
   }
@@ -177,6 +216,10 @@ const delete_event_by_id = async (
       statusCode: 403,
       success: false,
       message: 'You are not the owner to delete this event',
+      data: null,
+      error: {
+        message: 'You are not the owner to delete this event',
+      },
     });
     return;
   }
@@ -190,6 +233,10 @@ const delete_event_by_id = async (
       statusCode: 400,
       success: false,
       message: 'Cannot delete event with confirmed bookings',
+      data: null,
+      error: {
+        message: 'Cannot delete event with confirmed bookings',
+      },
     });
     return;
   }
