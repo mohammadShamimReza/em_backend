@@ -120,3 +120,79 @@
  2026-12-01T12:03:58.841Z POST /api/v1/events
 
  2026-12-01T12:06:36.866Z POST /api/v1/events
+
+ 2026-12-02T03:16:58.112Z GET /api/v1/events
+
+ 2026-12-02T03:17:12.430Z GET /api/v1/events
+
+ 2026-12-02T03:37:51.902Z GET /api/v1/events
+
+ 2026-12-02T03:40:44.506Z POST /api/v1/events
+
+ 2026-12-02T03:41:14.691Z POST /api/v1/auth/login
+
+ 2026-12-02T03:41:17.388Z POST /api/v1/auth/login
+
+ 2026-12-02T03:41:38.910Z POST /api/v1/events
+
+ 2026-12-02T03:41:45.592Z POST /api/v1/events
+
+ 2026-12-02T03:41:50.971Z POST /api/v1/events
+
+ 2026-12-02T03:41:56.744Z POST /api/v1/events
+
+ 2026-12-02T03:42:10.156Z POST /api/v1/events
+
+ 2026-12-02T03:42:13.375Z POST /api/v1/events
+
+ 2026-12-02T03:42:54.146Z POST /api/v1/events?id=18
+
+ 2026-12-02T03:43:25.269Z GET /api/v1/events?id=18
+
+ 2026-12-02T03:43:55.772Z GET /api/v1/events?id=18
+
+ 2026-12-02T03:44:47.953Z GET /api/v1/events?id=18
+
+ 2026-12-02T03:45:09.280Z GET /api/v1/events?id=18
+
+ 2026-12-02T03:45:24.608Z GET /api/v1/events?id=18
+
+ 2026-12-02T03:46:10.784Z GET /api/v1/events
+
+ 2026-12-02T03:46:17.040Z GET /api/v1/events?id=18
+
+ 2026-12-02T03:47:52.751Z GET /api/v1/events?id=18
+
+ 2026-12-02T03:48:09.623Z GET /api/v1/events?id=18
+
+ 2026-12-02T03:51:31.039Z GET /api/v1/events/18
+
+ 2026-12-02T04:00:48.691Z GET /api/v1/events/18
+
+ 2026-12-02T04:05:42.097Z GET /api/v1/events/18
+
+ 2026-12-02T04:08:42.112Z GET /api/v1/events/18
+
+ 2026-12-02T04:08:44.840Z GET /api/v1/events/18
+
+ 2026-12-02T04:12:58.315Z GET /api/v1/events/18
+
+ 2026-12-02T04:13:22.681Z GET /api/v1/events/18
+
+ 2026-12-02T04:13:53.651Z GET /api/v1/events/18
+
+ 2026-12-02T04:14:32.036Z GET /api/v1/events/18
+
+ 2026-12-02T04:14:48.244Z GET /api/v1/events/18
+
+ 2026-12-02T04:27:58.881Z GET /api/v1/events/18
+
+ 2026-12-02T04:29:18.380Z GET /api/v1/events/18
+
+ 2026-12-02T04:29:25.803Z GET /api/v1/events/15
+
+ 2026-12-02T04:29:29.742Z GET /api/v1/events/154
+
+ 2026-12-02T04:30:21.501Z GET /api/v1/events/154
+
+ 2026-12-02T04:31:01.761Z GET /api/v1/events/15

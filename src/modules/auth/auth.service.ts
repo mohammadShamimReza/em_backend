@@ -97,7 +97,7 @@ const generate_token = async (
   expiresIN: string,
 ) => {
   const token = jwt.sign(payload, secret, {
-    expiresIn: expiresIN === 'sort' ? '15m' : '7d',
+    expiresIn: expiresIN === 'sort' ? '15h' : '7d',
   });
   return token;
 };

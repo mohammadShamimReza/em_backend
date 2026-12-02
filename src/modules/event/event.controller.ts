@@ -23,24 +23,53 @@ const create_events = async (req: Request, res: Response) => {
   }
 };
 
-const log_in = async (req: Request, res: Response) => {
+const get_all_events = async (req: Request, res: Response) => {
   try {
-    const result = await event_service.log_in(req.body, res);
-    const { refreshToken, ...userWithoutRefreshToken } = result;
+    console.log('Request received to get all events'); // Log when the request is received
+    const result = await event_service.get_all_events();
 
-    res.cookie('refreshToken', refreshToken, {
-      secure: false, // http -> false , https -> true / In Production -> true
-      httpOnly: true, // Prevent XSS attack
-      sameSite: 'lax', // "none" , "strict", "lax" -> CSRF
-      // maxAge
-      path: '/',
-      domain: 'localhost', // .example.com
-    });
     send_response(res, {
       statusCode: 200,
       success: true,
-      message: 'Login successful',
-      data: userWithoutRefreshToken,
+      message: 'Events retrieved successfully',
+      data: result,
+    });
+  } catch (error) {
+    send_response(res, {
+      statusCode: 500,
+      success: false,
+      message: 'Error logging in user',
+      error,
+    });
+  }
+};
+
+const get_event_by_id = async (req: Request, res: Response) => {
+  try {
+    const id = req.params.id as string;
+    if (!id) {
+      send_response(res, {
+        statusCode: 400,
+        success: false,
+        message: 'invalid id',
+      });
+      return;
+    }
+    const result = await event_service.get_event_by_id(id);
+    if (!result) {
+      send_response(res, {
+        statusCode: 404,
+        success: false,
+        message: 'Event not found',
+      });
+      return;
+    }
+
+    send_response(res, {
+      statusCode: 200,
+      success: true,
+      message: 'Events retrieved successfully',
+      data: result,
     });
   } catch (error) {
     send_response(res, {
@@ -55,6 +84,6 @@ const log_in = async (req: Request, res: Response) => {
 
 export const event_controller = {
   create_events,
-  log_in,
-
+  get_all_events,
+  get_event_by_id,
 };

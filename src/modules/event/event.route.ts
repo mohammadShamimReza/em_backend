@@ -6,7 +6,9 @@ const router = express.Router();
 
 router.post('/', auth_middleware(user_roles.organizer), event_controller.create_events);
 
-router.post('/login', event_controller.log_in);
+router.get('/', event_controller.get_all_events);
+router.get('/:id', event_controller.get_event_by_id);
+
 
 // router.get('/generateToken', event_controller.generate_token);
 
