@@ -68,6 +68,96 @@ const get_event_by_id = async (id: string): Promise<IEvent | null> => {
   };
 };
 
+const update_event = async (
+  event_id: string,
+  user_id: string,
+  event_data: Partial<IEvent>,
+  res: Response,
+) => {
+  const event = await pool.query(`SELECT * FROM EVENTS WHERE id = $1`, [
+    event_id,
+  ]);
+
+  if (event.rows.length === 0) {
+    send_response(res, {
+      statusCode: 404,
+      success: false,
+      message: 'Event not found',
+    });
+    return;
+  }
+  if (user_id !== event.rows[0].organizer_id) {
+    send_response(res, {
+      statusCode: 403,
+      success: false,
+      message: 'You are not the owner to update this event',
+    });
+    return;
+  }
+  const {
+    title,
+    description,
+    category,
+    date,
+    location,
+    total_seats,
+
+    price,
+  } = event_data;
+  if (
+    !title &&
+    !description &&
+    !category &&
+    !date &&
+    !location &&
+    !total_seats &&
+    !price
+  ) {
+    send_response(res, {
+      statusCode: 400,
+      success: false,
+      message: 'No fields to update',
+    });
+    return;
+  }
+  let available_seats;
+  if (total_seats) {
+    // const conferm_event = await pool.query(
+    //   `SELECT * FROM EVENTS INNER JOIN BOOKINGS ON EVENTS.id = BOOKINGS.event_id WHERE EVENTS.id = $1 AND BOOKINGS.status = 'confirmed'`,
+    //   [event_id],
+    // );
+    const sold = event.rows[0].total_seats - event.rows[0].available_seats;
+    console.log(sold, 'this is the sold tickets');
+    if (sold > total_seats) {
+      send_response(res, {
+        statusCode: 400,
+        success: false,
+        message:
+          'Cannot reduce total seats lower then the number of sold tickets',
+      });
+      return;
+    }
+    available_seats = total_seats - sold;
+  }
+
+  const updated_event = await pool.query(
+    `UPDATE EVENTS SET title = COALESCE($1, title), description = COALESCE($2, description), category = COALESCE($3, category), date = COALESCE($4, date), location = COALESCE($5, location), total_seats = COALESCE($6, total_seats), available_seats = COALESCE($7, available_seats), price = COALESCE($8, price), updated_at = NOW() WHERE id = $9 RETURNING *`,
+    [
+      event_data.title,
+      event_data.description,
+      event_data.category,
+      event_data.date,
+      event_data.location,
+      event_data.total_seats,
+      available_seats,
+      event_data.price,
+      event_id,
+    ],
+  );
+
+  return updated_event.rows[0];
+};
+
 const delete_event_by_id = async (
   id: string,
   user_id: string,
@@ -113,6 +203,7 @@ export const event_service = {
   create_events,
   get_all_events,
   get_event_by_id,
+  update_event,
   delete_event_by_id,
 };
 

@@ -113,10 +113,46 @@ const delete_event_by_id = async (req: Request, res: Response) => {
   }
 };
 
+const update_event = async (req: Request, res: Response) => {
+  try {
+    const user_id = req?.user?.id;
+    const event_id = req.params.id as string;
+    if (!event_id) {
+      send_response(res, {
+        statusCode: 400,
+        success: false,
+        message: 'invalid id',
+      });
+      return;
+    }
+    const result = await event_service.update_event(
+      event_id,
+      user_id,
+      req.body,
+      res,
+    );
+    if (result) {
+      send_response(res, {
+        statusCode: 200,
+        success: true,
+        message: 'Event updated successfully',
+        data: result,
+      });
+    }
+  } catch (error) {
+    send_response(res, {
+      statusCode: 500,
+      success: false,
+      message: 'Error updating event',
+      error,
+    });
+  }
+};
 
 export const event_controller = {
   create_events,
   get_all_events,
   get_event_by_id,
+  update_event,
   delete_event_by_id,
 };
