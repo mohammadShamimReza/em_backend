@@ -8,7 +8,6 @@ import express, {
 } from 'express';
 import helmet from 'helmet';
 import golbal_error_handler from './middleware/error.middleware';
-import logger from './middleware/logger.middleware';
 import authRouter from './modules/auth/auth.route';
 import bookingRouter from './modules/booking/booking.route';
 import eventRouter from './modules/event/event.route';
@@ -21,7 +20,7 @@ app.use(express.urlencoded({ extended: true }));
 app.use(cors());
 app.use(Router({ caseSensitive: true, strict: true }));
 app.use(helmet());
-app.use(logger);
+// app.use(logger);
 
 const corsOptions = {
   origin: 'http://localhost:5001',
