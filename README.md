@@ -56,7 +56,7 @@ https://em-backend-one.vercel.app/api/v1
 |---|---|---|---|
 | POST | `/api/v1/bookings` | Book event tickets | Attendee/Organizer |
 | GET | `/api/v1/bookings` | Get user bookings | Authenticated |
-| PATCH | `/api/bookings/:id/cancel` | Cancel a booking | Authenticated |
+| PATCH | `/api/v1/bookings/:id/cancel` | Cancel a booking | Authenticated |
 |  |  |  |  |
 
 ### Example Request
