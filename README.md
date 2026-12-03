@@ -1,4 +1,7 @@
 # Event_Management_backend
+It is a event management backend service for manage event. where organizer can manage events and user can book and cancel the booking.
+Here is the [URL](https://em-backend-one.vercel.app/)
+
 
 ## Techstack:
 1. node.js
@@ -6,16 +9,24 @@
 3. postgresql
 4. typeScript
 
-## setup
+## env setup
+PORT=5001
+CONNECTION_STRING=connection string to you database
+JWT_ACCESS_TOKEN_SECRET=your access token secret
+JWT_REFRESH_TOKEN_SECRET=your refresh access token secret
+
+## server setup
 1. Download / clone the repo
-2. got to the rood directory ``` cd em_backend```
+2. got to the repo and run ``` cd em_backend```
 3. set up .env file, follow .env.example file
 2. run ``` npm i &&  npm run dev ```
 3. server is running
 
 
-## REST API
-## 📡 API Documentation
+
+
+## REST APIs
+##  API Documentation
 
 **Base URL:**
 ```text
@@ -84,5 +95,5 @@ GET https://em-backend-one.vercel.app/api/v1/events
 
 
 ## Interview video links
-1. [JWT Authentication Flow](www.youtube.com)
-2. [Role-Based Authorization](www.youtube.com)
+1. [JWT Authentication Flow](https://drive.google.com/file/d/1fm2f4DkUrLJ1q4Tc2OLhAz5Kq7E4pWHn/view?usp=sharing)
+2. [Role-Based Authorization](https://drive.google.com/file/d/17I86XoJ0Aerhb4qDETTWwOFWb5Bkm6d1/view?usp=sharing)
