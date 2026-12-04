@@ -9,6 +9,10 @@ Here is the [URL](https://em-backend-one.vercel.app/)
 3. postgresql
 4. typeScript
 
+
+## Erd diagram
+![schema_erd](./images/erp.png)
+
 ## env setup
 PORT=5001
 CONNECTION_STRING=connection string to you database
