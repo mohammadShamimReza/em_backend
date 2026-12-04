@@ -23,15 +23,14 @@ app.use(cors());
 app.use(Router({ caseSensitive: true, strict: true }));
 app.use(helmet());
 // app.use(logger);
-
-const corsOptions = {
-  origin: 'http://localhost:5001',
-  optionsSuccessStatus: 200,
-};
-
+//const corsOptions = {
+//   origin: 'http://localhost:5001',
+//   optionsSuccessStatus: 200,
+// };
 
 
-app.use(cors(corsOptions));
+
+// app.use(cors(corsOptions));
 
 app.get('/', (req: Request, res: Response, next: NextFunction) => {
   res.send('Server is running!');

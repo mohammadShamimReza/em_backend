@@ -18,7 +18,7 @@ JWT_REFRESH_TOKEN_SECRET=your refresh access token secret
 ## server setup
 1. Download / clone the repo
 2. got to the repo and run ``` cd em_backend```
-3. set up .env file, follow .env.example file
+3. create ```.env``` file and follow ```.env.example``` file
 2. run ``` npm i &&  npm run dev ```
 3. server is running
 
@@ -37,7 +37,7 @@ https://em-backend-one.vercel.app/api/v1
 
 | Method | Endpoint | Description | Access |
 |---|---|---|---|
-| POST | `/api/v1auth/signup` | Register a new user | Public |
+| POST | `/api/v1/auth/signup` | Register a new user | Public |
 | POST | `/api/v1/auth/login` | Login user | Public |
 
 ### Event APIs
@@ -46,7 +46,7 @@ https://em-backend-one.vercel.app/api/v1
 |---|---|---|---|
 | GET | `/api/v1/events` | Get all events | Public |
 | GET | `/api/v1/events/:id` | Get event details | Public |
-| POST | `/api/v1events` | Create an event | Organizer |
+| POST | `/api/v1/events` | Create an event | Organizer |
 | PATCH | `/api/v1/events/:id` | Update an event | Organizer |
 | DELETE | `/api/v1/events/:id` | Delete an event | Organizer |
 

@@ -8,9 +8,7 @@ const create_bookings = async (user_id: string, event_id: number, tickets_booked
     event_id,
   ]);
   if (!eventData.rows[0]) {
-                     throw new InAppError(404, 'Event not found');
-
-
+  throw new InAppError(404, 'Event not found');
   }
   if (user_id === eventData.rows[0].organizer_id) {
     throw new InAppError(403, 'organizers cannot book their own events');
@@ -24,10 +22,10 @@ const create_bookings = async (user_id: string, event_id: number, tickets_booked
 
   const total_price = eventData.rows[0].price * tickets_booked;
 
-  const event_update = await pool.query(
-    `UPDATE EVENTS SET available_seats = available_seats - $1 WHERE id = $2 RETURNING *`,
-    [tickets_booked, event_id],
-  );
+await pool.query(
+  `UPDATE EVENTS SET available_seats = available_seats - $1 WHERE id = $2 RETURNING *`,
+  [tickets_booked, event_id],
+);
 
   const result = await pool.query(
     `INSERT INTO BOOKINGS (event_id, attendee_id, tickets_booked, total_price, status) VALUES ($1, $2, $3, $4, $5) RETURNING *`,
@@ -35,8 +33,6 @@ const create_bookings = async (user_id: string, event_id: number, tickets_booked
   );
   return { result: result.rows[0] };
 };
-
-
 
 
 
@@ -110,8 +106,6 @@ const cancel_booking_by_id = async (
   console.log(bookingData, 'tis is booking data');
   if (!bookingData.rows[0]) {
                  throw new InAppError(400, 'Booking not found');
-
-
   }
 
   if (user_id !== bookingData.rows[0].attendee_id) {

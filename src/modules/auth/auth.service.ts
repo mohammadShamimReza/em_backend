@@ -4,7 +4,6 @@ import jwt from 'jsonwebtoken';
 import pool from '../../config/db';
 import env from '../../config/env';
 import { InAppError } from '../../utils/InAppError';
-import send_response from '../../utils/resType';
 
 
 type TUserData = {
@@ -15,7 +14,7 @@ type TUserData = {
 };
 
 const sing_up = async (user_data: TUserData, res: Response) => {
-  console.log('User data received for sign up:', user_data);
+
   const { name, email, role } = user_data;
   const existUser = await pool.query(`SELECT * FROM USERS WHERE email = $1`, [user_data.email]);
   if (existUser.rows.length > 0) {
@@ -32,10 +31,9 @@ const sing_up = async (user_data: TUserData, res: Response) => {
     id: result.rows[0].id,
     name: result.rows[0].name,
     email: result.rows[0].email,
-    Role: result.rows[0].role,
+    role: result.rows[0].role,
     created_at: result.rows[0].created_at,
     updated_at: result.rows[0].updated_at,
-
   };
 };
 
@@ -47,32 +45,15 @@ const log_in = async (
     user_data.email,
   ]);
   if (existUser.rows.length === 0) {
-    send_response(res, {
-      statusCode: 401,
-      success: false,
-      message: 'invalid email or password',
-      data: null,
-      error: {
-        message: 'Invalid email or passord',
-      },
-    });
-    return;
+    throw new InAppError(401, 'invalid email or password');
+
   }
   const isPasswordValid = await bcrypt.compare(
     user_data.password,
     existUser.rows[0].password,
   );
   if (!isPasswordValid) {
-    send_response(res, {
-      statusCode: 401,
-      success: false,
-      message: 'invalid email or password',
-      data: null,
-      error: {
-        message: 'Invalid email or passord',
-      },
-    });
-    return;
+     throw new InAppError(401, 'invalid email or password');
   }
   const jwtPayload = {
     id: existUser.rows[0].id,

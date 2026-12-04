@@ -18,7 +18,7 @@ const golbal_error_handler = (
     });
   } else if (err instanceof z.ZodError) {
     console.log(err, 'this is error from zod');
-    res.status(401).json({
+    res.status(400).json({
       success: false,
       message: z.prettifyError(err),
     });
