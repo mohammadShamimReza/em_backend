@@ -3,6 +3,7 @@ import type { Response } from 'express';
 import jwt from 'jsonwebtoken';
 import pool from '../../config/db';
 import env from '../../config/env';
+import { InAppError } from '../../utils/InAppError';
 import send_response from '../../utils/resType';
 
 
@@ -18,13 +19,8 @@ const sing_up = async (user_data: TUserData, res: Response) => {
   const { name, email, role } = user_data;
   const existUser = await pool.query(`SELECT * FROM USERS WHERE email = $1`, [user_data.email]);
   if (existUser.rows.length > 0) {
-    send_response(res, {
-      statusCode: 409,
-      success: false,
-      message: 'email already registered',
-      data: null,
-      error: { email: user_data.email, message: 'email already registered' },
-    });
+    throw new InAppError(409, 'email already registered');
+
   }
   const passHash = await bcrypt.hash(user_data.password, 8);
   const result = await pool.query(
@@ -60,6 +56,7 @@ const log_in = async (
         message: 'Invalid email or passord',
       },
     });
+    return;
   }
   const isPasswordValid = await bcrypt.compare(
     user_data.password,
@@ -75,6 +72,7 @@ const log_in = async (
         message: 'Invalid email or passord',
       },
     });
+    return;
   }
   const jwtPayload = {
     id: existUser.rows[0].id,
@@ -85,14 +83,14 @@ const log_in = async (
     env.JWT_ACCESS_TOKEN_SECRET,
     'sort',
   );
-  const refreshToken = await auth_service.generate_token(
-    jwtPayload,
-    env.JWT_REFRESH_TOKEN_SECRET,
-    'long',
-  );
+  // const refreshToken = await auth_service.generate_token(
+  //   jwtPayload,
+  //   env.JWT_REFRESH_TOKEN_SECRET,
+  //   'long',
+  // );
 
   return {
-    refreshToken,
+    // refreshToken,
     token: accessToken,
     user: {
       id: existUser.rows[0].id,

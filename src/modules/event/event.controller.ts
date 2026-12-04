@@ -1,8 +1,13 @@
-import type { Request, Response } from 'express';
+import type { NextFunction, Request, Response } from 'express';
+import { InAppError } from '../../utils/InAppError';
 import send_response from '../../utils/resType';
 import { event_service } from './event.service';
 
-const create_events = async (req: Request, res: Response) => {
+const create_events = async (
+  req: Request,
+  res: Response,
+  next: NextFunction,
+) => {
   try {
     const organizer_id = req?.user?.id;
     const result = await event_service.create_events(
@@ -16,19 +21,15 @@ const create_events = async (req: Request, res: Response) => {
       data: result,
     });
   } catch (error) {
-    send_response(res, {
-      statusCode: 500,
-      success: false,
-      message: 'Event not created',
-      data: null,
-      error: {
-        message: 'Error occur during event create',
-      },
-    });
+    next(error);
   }
 };
 
-const get_all_events = async (req: Request, res: Response) => {
+const get_all_events = async (
+  req: Request,
+  res: Response,
+  next: NextFunction,
+) => {
   try {
     console.log('Request received to get all events'); // Log when the request is received
     const result = await event_service.get_all_events();
@@ -40,45 +41,23 @@ const get_all_events = async (req: Request, res: Response) => {
       data: result,
     });
   } catch (error) {
-    send_response(res, {
-      statusCode: 500,
-      success: false,
-      message: 'Error getting all event',
-      data: null,
-      error: {
-        message: 'Something went wrong during getting all event',
-      },
-    });
+    next(error);
   }
 };
 
-const get_event_by_id = async (req: Request, res: Response) => {
+const get_event_by_id = async (
+  req: Request,
+  res: Response,
+  next: NextFunction,
+) => {
   try {
     const id = req.params.id as string;
     if (!id) {
-      send_response(res, {
-        statusCode: 400,
-        success: false,
-        message: 'invalid id',
-        data: null,
-        error: {
-          message: 'Event id is invalid',
-        },
-      });
-      return;
+      throw new InAppError(400, 'invalid id');
     }
     const result = await event_service.get_event_by_id(id);
     if (!result) {
-      send_response(res, {
-        statusCode: 404,
-        success: false,
-        message: 'Event not found',
-        data: null,
-        error: {
-          message: 'Event not found',
-        },
-      });
-      return;
+      throw new InAppError(404, 'Event not found');
     }
 
     send_response(res, {
@@ -88,34 +67,21 @@ const get_event_by_id = async (req: Request, res: Response) => {
       data: result,
     });
   } catch (error) {
-    send_response(res, {
-      statusCode: 500,
-      success: false,
-      message: 'Error in event retrive',
-      data: null,
-      error: {
-        message: 'Something went wrong during getting event',
-      },
-    });
+    next(error);
   }
 };
 
-const delete_event_by_id = async (req: Request, res: Response) => {
+const delete_event_by_id = async (
+  req: Request,
+  res: Response,
+  next: NextFunction,
+) => {
   try {
     const user_id = req?.user?.id;
 
     const id = req.params.id as string;
     if (!id) {
-      send_response(res, {
-        statusCode: 400,
-        success: false,
-        message: 'invalid id',
-        data: null,
-        error: {
-          message: 'Id not found',
-        },
-      });
-      return;
+      throw new InAppError(400, 'invalid id');
     }
     const result = await event_service.delete_event_by_id(id, user_id, res);
     if (result === true) {
@@ -127,58 +93,37 @@ const delete_event_by_id = async (req: Request, res: Response) => {
       });
     }
   } catch (error) {
-    send_response(res, {
-      statusCode: 500,
-      success: false,
-      message: 'Error deleting event',
-      data: null,
-      error: {
-        message: 'Error deleting event',
-      },
-    });
+    next(error);
   }
 };
 
-const update_event = async (req: Request, res: Response) => {
+const update_event = async (
+  req: Request,
+  res: Response,
+  next: NextFunction,
+) => {
   try {
     const user_id = req?.user?.id;
     const event_id = req.params.id as string;
     if (!event_id) {
-      send_response(res, {
-        statusCode: 400,
-        success: false,
-        message: 'invalid id',
-        data: null,
-        error: {
-          message: 'Id is invalid',
-        },
-      });
-      return;
+      throw new InAppError(400, 'invalid id');
     }
+
     const result = await event_service.update_event(
       event_id,
       user_id,
       req.body,
       res,
     );
-    if (result) {
-      send_response(res, {
-        statusCode: 200,
-        success: true,
-        message: 'Event updated successfully',
-        data: result,
-      });
-    }
-  } catch (error) {
+    console.log(result, 'this is result');
     send_response(res, {
-      statusCode: 500,
-      success: false,
-      message: 'Error updating event',
-      data: null,
-      error: {
-        message: 'Something went wrong during updating event',
-      },
+      statusCode: 200,
+      success: true,
+      message: 'Event updated successfully',
+      data: result,
     });
+  } catch (error) {
+    next(error);
   }
 };
 

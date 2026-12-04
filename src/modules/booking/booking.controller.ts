@@ -1,12 +1,16 @@
-import type { Request, Response } from 'express';
+import type { NextFunction, Request, Response } from 'express';
 import send_response from '../../utils/resType';
 import { booking_service } from './booking.service';
 
-const create_bookings = async (req: Request, res: Response) => {
+const create_bookings = async (
+  req: Request,
+  res: Response,
+  next: NextFunction,
+) => {
   try {
     const user_id = req?.user?.id as string;
     const { event_id } = req.body as { event_id: number };
-    const {tickets_booked} = req.body as { tickets_booked: number };
+    const { tickets_booked } = req.body as { tickets_booked: number };
     const result = await booking_service.create_bookings(
       user_id,
       event_id,
@@ -20,20 +24,15 @@ const create_bookings = async (req: Request, res: Response) => {
       data: result,
     });
   } catch (error) {
-    console.log('Error occurred during sign up:', error);
-    send_response(res, {
-      statusCode: 500,
-      success: false,
-      message: 'Error to booking event',
-      data: null,
-      error: {
-        message: 'Error to booking event',
-      },
-    });
+    next(error);
   }
 };
 
-const get_all_bookings_by_user_id = async (req: Request, res: Response) => {
+const get_all_bookings_by_user_id = async (
+  req: Request,
+  res: Response,
+  next: NextFunction,
+) => {
   try {
     const user_id = req?.user?.id as string;
     const result = await booking_service.get_all_bookings_by_user_id(
@@ -48,20 +47,15 @@ const get_all_bookings_by_user_id = async (req: Request, res: Response) => {
       data: result,
     });
   } catch (error) {
-    send_response(res, {
-      statusCode: 500,
-      success: false,
-      message: 'Error retrieving bookings',
-      data: null,
-      error: {
-        message: 'Error retrieving bookings',
-      },
-    });
+    next(error);
   }
 };
 
-
-const cancel_booking_by_id = async (req: Request, res: Response) => {
+const cancel_booking_by_id = async (
+  req: Request,
+  res: Response,
+  next: NextFunction,
+) => {
   try {
     const booking_id = req.params.id as string;
     const user_id = req?.user?.id as string;
@@ -78,15 +72,7 @@ const cancel_booking_by_id = async (req: Request, res: Response) => {
       data: result,
     });
   } catch (error) {
-    send_response(res, {
-      statusCode: 500,
-      success: false,
-      message: 'Error canceling booking',
-      data: null,
-      error: {
-        message: 'Error canceling booking',
-      },
-    });
+    next(error);
   }
 };
 

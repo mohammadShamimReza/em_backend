@@ -1,31 +1,33 @@
 import { type NextFunction, type Request, type Response } from 'express';
 import jwt from 'jsonwebtoken';
-import send_response from '../utils/resType';
+import { z } from 'zod';
 
 const golbal_error_handler = (
-  err: Error,
+  err: any,
   req: Request,
   res: Response,
   next: NextFunction,
 ) => {
-  console.error('Error occurred:', err);
   const message = err.message || 'Somethig went wrong! Please try again later.';
+  const statusCode = err.status || 500;
   // logger(req, res, next, `Error: ${message}`);
   if (err instanceof jwt.TokenExpiredError) {
-    const e = new Error('token expired');
-    console.log(e, 'this is error');
-    send_response(res, {
-      statusCode: 401,
+    res.status(401).json({
       success: false,
-      message: 'expired or invalid token',
+      message: err.message,
+    });
+  } else if (err instanceof z.ZodError) {
+    console.log(err, 'this is error from zod');
+    res.status(401).json({
+      success: false,
+      message: z.prettifyError(err),
     });
   } else {
-    res.status(500).json({
-      status: 'error',
-      message: 'Somethig went wrong',
+    res.status(statusCode).json({
+      success: false,
+      message: message,
     });
   }
-  next();
 };
 
 export default golbal_error_handler;

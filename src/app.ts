@@ -3,6 +3,7 @@ import cors from 'cors';
 import express, {
   Router,
   type Application,
+  type NextFunction,
   type Request,
   type Response,
 } from 'express';
@@ -11,6 +12,7 @@ import golbal_error_handler from './middleware/error.middleware';
 import authRouter from './modules/auth/auth.route';
 import bookingRouter from './modules/booking/booking.route';
 import eventRouter from './modules/event/event.route';
+import { InAppError } from './utils/InAppError';
 const app: Application = express();
 
 app.use(express.json());
@@ -27,14 +29,19 @@ const corsOptions = {
   optionsSuccessStatus: 200,
 };
 
+
+
 app.use(cors(corsOptions));
-app.get('/', (req: Request, res: Response) => {
+
+app.get('/', (req: Request, res: Response, next: NextFunction) => {
   res.send('Server is running!');
 });
 app.use('/api/v1/auth', authRouter);
 app.use('/api/v1/events', eventRouter);
 app.use('/api/v1/bookings', bookingRouter);
-
+app.use((req, res, next) => {
+  throw new InAppError(404, `Route ${req.originalUrl} not found`);
+});
 app.use(golbal_error_handler);
 
 export default app;

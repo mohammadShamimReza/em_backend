@@ -1,6 +1,6 @@
 import type { Response } from 'express';
 import pool from '../../config/db';
-import send_response from '../../utils/resType';
+import { InAppError } from '../../utils/InAppError';
 
 const create_bookings = async (user_id: string, event_id: number, tickets_booked: number, res: Response) => {
 
@@ -8,52 +8,18 @@ const create_bookings = async (user_id: string, event_id: number, tickets_booked
     event_id,
   ]);
   if (!eventData.rows[0]) {
-    send_response(res, {
-      statusCode: 404,
-      success: false,
-      message: 'Event not found',
-      data: null,
-      error: {
-        message: 'Event not found',
-      },
-    });
-    return;
+                     throw new InAppError(404, 'Event not found');
+
+
   }
-  if(user_id === eventData.rows[0].organizer_id){
-    send_response(res, {
-      statusCode: 403,
-      success: false,
-      message: 'organizers cannot book their own events',
-      data: null,
-      error: {
-        message: 'organizers cannot book their own events',
-      },
-    });
-    return;
+  if (user_id === eventData.rows[0].organizer_id) {
+    throw new InAppError(403, 'organizers cannot book their own events');
   }
-    if(eventData.rows[0].date < new Date()){
-    send_response(res, {
-      statusCode: 400,
-      success: false,
-      message: 'Event has already occurred',
-      data: null,
-      error: {
-        message: 'Event has already been started',
-      },
-    });
-    return;
+  if (eventData.rows[0].date < new Date()) {
+    throw new InAppError(400, 'Event has already occurred');
   }
-  if(eventData.rows[0].available_seats < tickets_booked){
-    send_response(res, {
-      statusCode: 400,
-      success: false,
-      message: 'Sold Out / Insufficient seats',
-      data: null,
-      error: {
-        message: 'Event tickets are already filledup! you are late bro',
-      },
-    });
-    return;
+  if (eventData.rows[0].available_seats < tickets_booked) {
+    throw new InAppError(400, 'Sold Out / Insufficient seats');
   }
 
   const total_price = eventData.rows[0].price * tickets_booked;
@@ -84,16 +50,12 @@ const get_all_bookings_by_user_id = async (user_id: string, res: Response) => {
   );
 
   if (all_bookings.rows.length === 0) {
-    send_response(res, {
-      statusCode: 404,
-      success: false,
-      message: 'No bookings found for this user',
-      data: null,
-      error: {
-        message: 'You donot make you booking yet',
-      },
-    });
-    return [];
+                     throw new InAppError(
+                       404,
+                       'You donot make you booking yet',
+                     );
+
+
   }
 
   const result = all_bookings.rows.map((booking) => {
@@ -147,55 +109,29 @@ const cancel_booking_by_id = async (
   ]);
   console.log(bookingData, 'tis is booking data');
   if (!bookingData.rows[0]) {
-    send_response(res, {
-      statusCode: 404,
-      success: false,
-      message: 'Booking not found',
-      data: null,
-      error: {
-        message: 'Booking not found',
-      },
-    });
-    return;
+                 throw new InAppError(400, 'Booking not found');
+
+
   }
 
   if (user_id !== bookingData.rows[0].attendee_id) {
-    send_response(res, {
-      statusCode: 403,
-      success: false,
-      message: 'booking belongs to another user',
-      data: null,
-      error: {
-        message: 'booking belongs to another user',
-      },
-    });
-    return;
+             throw new InAppError(400, 'Booking belongs to another user');
+
+
   }
 
   if (bookingData.rows[0].status === 'cancelled') {
-    send_response(res, {
-      statusCode: 409,
-      success: false,
-      message: 'Booking is already cancelled',
-      data: null,
-      error: {
-        message: 'Booking is already cancelled',
-      },
-    });
-    return;
+         throw new InAppError(400, 'Booking is already cancelled');
+
   }
 
   if (bookingData.rows[0].date < new Date()) {
-    send_response(res, {
-      statusCode: 400,
-      success: false,
-      message: 'A booking cannot be cancelled after the event has started',
-      data: null,
-      error: {
-        message: 'A booking cannot be cancelled after the event has started',
-      },
-    });
-    return;
+                throw new InAppError(
+                  400,
+                  'A booking cannot be cancelled after the event has started',
+                );
+
+
   }
 
   const event_id = bookingData.rows[0].event_id;
